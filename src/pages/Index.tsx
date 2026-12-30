@@ -1,3 +1,5 @@
+import { useLayoutEffect, useState } from 'react';
+import River from '../components/River';
 import Navigation from '../components/ui/navigation';
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
@@ -8,9 +10,26 @@ import Contact from '../components/sections/Contact';
 import Footer from '../components/sections/Footer';
 
 export default function Index() {
-  return <>
+  const [motion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)'));
+  const [animated, setAnimated] = useState(() => !motion.matches);
+
+  useLayoutEffect(() => {
+    const resetMotion = () => setAnimated(!motion.matches);
+    motion.addEventListener('change', resetMotion);
+    return () => motion.removeEventListener('change', resetMotion);
+  }, [motion]);
+
+  useLayoutEffect(() => {
+    // The browser may resolve the initial fragment before React mounts its target.
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, []);
+
+  return <div className="portfolio">
+    <River animated={animated} />
     <a className="skip-link" href="#main">Skip to content</a>
-    <Navigation />
+    <Navigation animated={animated} onToggleRiver={() => setAnimated(value => !value)} />
     <main id="main">
       <Hero />
       <Experience />
@@ -20,5 +39,5 @@ export default function Index() {
       <Contact />
     </main>
     <Footer />
-  </>;
+  </div>;
 }
