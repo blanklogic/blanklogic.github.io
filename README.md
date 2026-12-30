@@ -1,48 +1,47 @@
-# Jaymeson Koh — Portfolio
+# Jaymeson Koh — Singapore portfolio
 
-Personal portfolio for [blanklogic.github.io](https://blanklogic.github.io), built with React, TypeScript, and Vite. The site includes responsive layouts, light and dark themes, project filters, résumé access, and direct email contact.
+A static React and TypeScript portfolio for [blanklogic.github.io](https://blanklogic.github.io). Vite builds the root page and assets into dist. There is no analytics or contact backend.
 
-## Local development
+## Development
 
-Use Node.js 22.12+ or a newer supported LTS version (verified with Node 24). The older Node 20.5 installation on this computer is incompatible with Vite 7.
+Use Node.js 26 LTS and npm 12. Run the following from the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-The development preview runs at `http://127.0.0.1:8080`.
+Open http://127.0.0.1:8080. Use the lockfile when installing from a clean checkout.
+
+## Content and design
+
+- Edit the opening, roles, project data, biography, tools and contact links in `src/components/sections/`. Keep the five filter choices aligned with the project categories. Link only to verified public work.
+- Keep graduate availability consistent in Hero, Contact and the static search and Open Graph descriptions in `index.html`. The public résumé lives at `public/Jaymeson_Koh_Resume.pdf`.
+- Section order and the skip target live in `src/pages/Index.tsx`. Update fragment links in `src/components/ui/navigation.tsx` alongside any section changes.
+- Edit colour tokens, layout and responsive rules in `src/index.css`. Theme preference uses local storage when available.
+- The penguin, orchid postage stamp and architectural line art live in `public/favicon.svg`, `public/singapore.svg` and `public/shophouses.svg`. Regenerate the 400px and 800px portrait WebPs from `src/assets/aboutPortrait.jpg` if the portrait changes.
+
+## Verification
 
 ```sh
-npm run build
+npm ls --all
+npm outdated
+npm run lint
 npx tsc -p tsconfig.app.json --noEmit
+npx tsc -p tsconfig.node.json --noEmit
+npm run build:dev
+npm run build
 npm run preview
 ```
 
-## Editing content
-
-- `src/components/sections/` contains the hero, projects, experience, about, skills, contact, and footer sections.
-- `src/components/sections/Projects.tsx` contains the project data and conceptual illustrations. Replace illustrations with real product screenshots when available. Add project-specific links only when verified.
-- `src/index.css` contains the visual theme and responsive layouts.
-- `src/assets/` contains the original portraits.
-- `index.html` contains search metadata, the canonical URL, fonts, and the theme initialisation.
-
-Theme preferences are saved locally. The contact link opens the visitor’s email application; the copy button copies the address. There is no message-sending backend or analytics integration.
-
-## GitHub Pages
-
-The existing `.github/workflows/deploy.yml` builds and deploys `dist` when changes are pushed to `main`, or when the workflow is run manually. Keep the repository’s Pages source set to **GitHub Actions**. The site is configured for the root domain `https://blanklogic.github.io/`.
-
-To publish this redesign, review the local changes, commit them, and push to `main`. Check the deployment result in GitHub Actions before treating the redesign as live. Local edits and builds do not change the public site.
-
-## Checks performed for the redesign
-
-- Production build and TypeScript checks.
-- ESLint on the changed application files.
-- Browser checks for desktop and mobile layouts, project filtering, navigation, theme persistence, and email-copy feedback.
+Inspect the preview at 320, 390, 768 and 1440px in both themes. Check the skip link, mobile menu and Escape focus return, anchor positions, project filters, résumé links, contact links, copy feedback with and without permission, theme persistence and blocked storage. Confirm no horizontal overflow or console errors.
 
 ## Dependency maintenance
 
-Use npm and the committed `package-lock.json`; the obsolete Bun lockfile has been removed. Run `npm ci` for reproducible installs and `npm audit` to check production and development dependencies.
+Resolve direct packages to stable releases and refresh the lockfile together. Check peer ranges and review npm outdated before upgrading. React Is supplies the Recharts peer.
 
-The security update migrates React Router to v7 and Tailwind CSS to v4, using `@tailwindcss/postcss`. The existing Tailwind theme is loaded through `@config` in `src/index.css`. Tailwind v4 targets Safari 16.4+, Chrome 111+, and Firefox 128+.
+TypeScript 7 exceeds the supported peer range of typescript-eslint 8.79. Oxlint replaces its TypeScript checks with correctness rules and explicit checks for any, empty object types and require imports. ESLint uses Babel to parse TSX and checks core JavaScript, React Hooks and Fast Refresh. TypeScript checks declarations and references. Run both lint and type checks.
+
+## Publishing
+
+The workflow in `.github/workflows/deploy.yml` runs npm ci and npm run build on Node 26 and publishes dist on pushes to main or manual dispatch. Local previews do not publish changes.

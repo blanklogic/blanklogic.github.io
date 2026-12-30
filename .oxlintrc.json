@@ -1,0 +1,10 @@
+{
+  "plugins": ["typescript"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "no-unused-vars": "off",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-require-imports": "error"
+  }
+}

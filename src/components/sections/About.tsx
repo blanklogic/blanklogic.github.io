@@ -1,5 +1,14 @@
-import { ArrowUpRight } from 'lucide-react';
-import portrait from '../../assets/aboutPortrait.jpg';
 export default function About() {
-  return <section id="about" className="shell section about-section" aria-labelledby="about-title"><div className="about-visual"><img src={portrait} alt="Jaymeson exploring a lakeside trail" loading="lazy" width="3024" height="4032" /><span className="about-photo-note">Curiosity doesn’t stop at the keyboard. ↗</span></div><div className="about-copy"><p className="eyebrow">03 / A LITTLE ABOUT ME</p><h2 id="about-title">An engineer.<br />Always a <span className="serif">learner.</span></h2><p>My interest in technology started with the worlds I explored in MapleStory. Eventually, wanting to understand how things worked turned into wanting to build things of my own.</p><p>Today, I’m a final-year Computer Science student at the National University of Singapore, specialising in Networking and Software Engineering. I enjoy working across the stack, connecting the details of an interface to the systems behind it.</p><p>Outside of code, there’s usually a new place to explore, music to get lost in, or a good cup of matcha to find.</p><div className="education-note"><span className="education-mark">NUS</span><div><strong>BComp in Computer Science</strong><span>National University of Singapore · NUS College</span><span>Expected graduation: 2027</span></div><ArrowUpRight size={20} /></div><div className="education-note"><span className="education-mark">NP</span><div><strong>Diploma in Aerospace Electronics with Business Management</strong><span>Ngee Ann Polytechnic</span><span>Class of 2021</span></div><ArrowUpRight size={20} /></div></div></section>;
+  return <section id="about" className="shell section bio">
+    <div>
+      <h2>About me</h2>
+      <p>Playing MapleStory made me curious about what happened on the server behind the game. That curiosity drew me to programming.</p>
+      <p>After a diploma in Aerospace Electronics with Business Management at Ngee Ann Polytechnic, I joined NUS College and started studying Computer Science at the National University of Singapore. I specialise in Networking and Software Engineering and expect to graduate in 2027.</p>
+      <p>The NUS Overseas Colleges Toronto-Waterloo programme took me to Canada, where I worked at Monark. I also spent a semester on exchange at UNC Chapel Hill in 2026.</p>
+      <p>Back in Singapore, I’m always up for a walk, a good matcha or a conversation about penguins.</p>
+    </div>
+    <img src="/portrait-400.webp" srcSet="/portrait-400.webp 400w, /portrait-800.webp 800w"
+      sizes="(max-width: 740px) 88vw, 320px" loading="lazy" width="400" height="533"
+      alt="Jaymeson standing between the Canadian and Singaporean flags" />
+  </section>;
 }

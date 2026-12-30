@@ -3,22 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f6f2" />
-    <title>Jaymeson Koh — Software Engineer</title>
+    <meta name="theme-color" content="#fafaf7" />
+    <title>Jaymeson Koh — Software Engineer in Singapore</title>
     <meta name="description" content="Jaymeson Koh, final-year NUS Computer Science student seeking graduate Forward Deployed Engineer and Software Engineer roles in Singapore from May 2027." />
     <meta name="author" content="Jaymeson Koh" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://blanklogic.github.io/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
-    <meta property="og:title" content="Jaymeson Koh — Software Engineer" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..750&display=swap" rel="stylesheet" />
+    <meta property="og:title" content="Jaymeson Koh — Software Engineer in Singapore" />
     <meta property="og:description" content="Jaymeson Koh, final-year NUS Computer Science student seeking graduate Forward Deployed Engineer and Software Engineer roles in Singapore from May 2027." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://blanklogic.github.io/" />
     <script>
       try {
-        const theme = localStorage.getItem('theme');
+        let theme;
+        try { theme = localStorage.getItem('theme'); } catch { /* System preference remains available. */ }
         document.documentElement.classList.toggle('dark', theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches));
       } catch (_) {}
     </script>

@@ -1,4 +1,7 @@
-import { ArrowLeft } from 'lucide-react';
 export default function NotFound() {
-  return <main className="shell not-found"><p className="eyebrow">404 / A SMALL DETOUR</p><h1>Nothing here.<br /><span className="serif">Plenty to explore.</span></h1><a className="button button-primary" href="/"><ArrowLeft size={18} />Back to Jaymeson’s portfolio</a></main>;
+  return <main className="shell missing">
+    <img src="/favicon.svg" width="48" height="53" alt="" />
+    <h1>Page not found.</h1>
+    <a className="text-link" href="/">Back to Jaymeson Koh’s portfolio</a>
+  </main>;
 }

@@ -2,19 +2,39 @@ import { useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import ThemeToggle from '../ThemeToggle';
 
-const links = [['experience', 'Experience'], ['projects', 'Projects'], ['about', 'About'], ['contact', 'Contact']];
+const sections = ['Experience', 'Projects', 'About', 'Contact'];
+
 export default function Navigation() {
   const [open, setOpen] = useState(false);
-  const firstLink = useRef<HTMLAnchorElement>(null);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  return <header className="site-header" onKeyDown={event => { if (event.key === 'Escape' && open) { setOpen(false); menuButton.current?.focus(); } }}>
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  return <header className="site-header" onKeyDown={event => {
+    if (open && event.key === 'Escape') {
+      setOpen(false);
+      toggle.current?.focus();
+    }
+  }} onBlur={event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  }}>
     <div className="shell nav-bar">
-      <a href="#home" className="wordmark" aria-label="Jaymeson Koh, home" onClick={() => setOpen(false)}><span className="logo-mark">jk<span>·</span></span><span>Jaymeson Koh</span></a>
-      <nav className={`nav-links ${open ? 'is-open' : ''}`} id="main-navigation" aria-label="Main navigation">{links.map(([id, label], index) => <a ref={index === 0 ? firstLink : undefined} href={`#${id}`} key={id} onClick={() => setOpen(false)}>{label}</a>)}</nav>
-      <div className="nav-actions"><ThemeToggle /><a className="resume-link" href="/Jaymeson_Koh_Resume.pdf" target="_blank" rel="noreferrer">Résumé <ArrowUpRight size={16} /></a><button ref={menuButton} className="icon-button menu-toggle" onClick={event => {
-        setOpen(!open);
-        if (!open && event.detail === 0) requestAnimationFrame(() => firstLink.current?.focus());
-      }} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="main-navigation">{open ? <X size={21} /> : <Menu size={21} />}</button></div>
+      <a className="wordmark" href="#home" aria-label="Jaymeson Koh, home" onClick={() => setOpen(false)}>
+        <img src="/favicon.svg" alt="" width="32" height="35" />
+        <span>Jaymeson Koh</span>
+      </a>
+      <div className="nav-actions">
+        <ThemeToggle />
+        <a className="inline resume-link" href="/Jaymeson_Koh_Resume.pdf" target="_blank" rel="noreferrer">
+          Résumé <ArrowUpRight size={16} />
+        </a>
+        <button className="icon-button menu-toggle" ref={toggle} aria-expanded={open}
+          aria-controls="navigation" aria-label={open ? 'Close navigation' : 'Open navigation'}
+          onClick={() => setOpen(!open)}>
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+      <nav aria-label="Main" id="navigation" className={open ? 'nav-links active' : 'nav-links'}>
+        {sections.map(name => <a key={name} href={'#' + name.toLowerCase()} onClick={() => setOpen(false)}>{name}</a>)}
+      </nav>
     </div>
   </header>;
 }

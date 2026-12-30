@@ -1,26 +1,52 @@
 import { useState } from 'react';
-import { ArrowUpRight, Database, GitBranch, ListChecks, Terminal } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 const projects = [
-  { id: 'sqlancer', title: 'SQLancer benchmarking', type: 'Web', year: '2025', kicker: 'MAKING COMPLEX SYSTEMS LEGIBLE', description: 'I led a six-person frontend team building a dashboard to visualise SQLancer benchmarks. Every two weeks, I worked with the product owner to decide what to build next.', tags: ['Next.js', 'TypeScript', 'React'], detail: 'Frontend team lead · Team of 6' },
-  { id: 'tictactoe', title: 'Ultimate Tic-Tac-Toe AI', type: 'AI', year: '2025', kicker: 'THINKING A FEW MOVES AHEAD', description: 'I used minimax with alpha-beta pruning and cached board evaluations to narrow the search for each move. The agent achieved a 100% win rate against 12 benchmark agents.', tags: ['Python', 'Minimax', 'Alpha-beta pruning'], detail: 'AI & algorithm design' },
-  { id: 'fintrack', title: 'FinTrack', type: 'Mobile', year: '2024', kicker: 'SMALL HABITS, CLEARER FINANCES', description: 'A teammate and I built a mobile app for tracking transactions in real time, reviewing spending dashboards and exchanging in-app messages.', tags: ['React Native', 'Expo', 'Firebase'], detail: 'Co-developer · Team of 2' },
-  { id: 'internbuddy', title: 'InternBuddy', type: 'Desktop', year: '2024', kicker: 'LESS ADMIN. MORE MOMENTUM.', description: 'A desktop companion for the internship hunt. Led a five-person team building tools to organise contacts and keep applications moving.', tags: ['Java', 'JavaFX', 'JUnit'], detail: 'Team lead · Team of 5', url: 'https://github.com/AY2425S1-CS2103T-T09-1/tp', label: 'View source' },
+  {
+    name: 'SQLancer benchmarking', year: 2025, category: 'Web', tools: 'Next.js, TypeScript, React',
+    description: 'I led a six-person frontend team building a dashboard to visualise SQLancer benchmarks. Every two weeks, I worked with the product owner to decide what to build next.',
+  },
+  {
+    name: 'Ultimate Tic-Tac-Toe AI', year: 2025, category: 'AI', tools: 'Python, minimax, alpha-beta pruning',
+    description: 'I cached board evaluations and used alpha-beta pruning to narrow the minimax search. The agent achieved a 100% win rate against 12 benchmark agents.',
+  },
+  {
+    name: 'FinTrack', year: 2024, category: 'Mobile', tools: 'React Native, Firebase, Firestore',
+    description: 'A teammate and I built a mobile app for tracking transactions in real time, reviewing spending dashboards and exchanging messages.',
+  },
+  {
+    name: 'InternBuddy', year: 2024, category: 'Desktop', tools: 'Java, JavaFX, JUnit',
+    description: 'I led a five-person team building a desktop app to organise employer contacts and track internship applications.',
+    url: 'https://github.com/AY2425S1-CS2103T-T09-1/tp',
+  },
 ];
+
 const filters = ['All work', 'Web', 'Mobile', 'Desktop', 'AI'];
 
-function ProjectArtwork({ id }: { id: string }) {
-  if (id === 'sqlancer') return <div className="project-art art-sql" aria-hidden="true"><div className="diagram-heading"><Database size={18} /><span>BENCHMARK EXPLORER</span><span className="diagram-dot" /></div><div className="query-line"><span>SELECT</span> a better perspective<span className="cursor-line">_</span></div><div className="database-flow"><div><Database size={23} /><span>Database</span></div><i /><div><Terminal size={23} /><span>Test engine</span></div><i /><div><GitBranch size={23} /><span>Insights</span></div></div><div className="art-bottom"><span>RUN → COMPARE → UNDERSTAND</span><span>01</span></div></div>;
-  if (id === 'internbuddy') return <div className="project-art art-intern" aria-hidden="true"><div className="mini-window"><div className="window-bar"><span /><span /><span /><b>internbuddy</b></div><div className="organiser"><div className="organiser-sidebar"><ListChecks size={25} /><i /><i /><i /></div><div className="organiser-body"><span className="mini-label">YOUR NEXT CHAPTER</span><strong>A little more organised.</strong>{['Find the opportunity', 'Make the connection', 'Take the next step'].map((text, i) => <div className="task-line" key={text}><span>{String(i + 1).padStart(2, '0')}</span>{text}<span>↗</span></div>)}</div></div></div><span className="art-bottom">FROM APPLICATION TO OPPORTUNITY</span></div>;
-  if (id === 'fintrack') return <div className="project-art art-fin" aria-hidden="true"><div className="fin-orbit" /><div className="fin-caption"><span className="mini-label">FINTRACK</span><strong>Make room<br />for what<br /><em>matters.</em></strong></div><div className="phone-outline"><div className="phone-speaker" /><span className="mini-label">YOUR MONEY, AT A GLANCE</span><div className="donut"><span>Everyday<br /><strong>balance.</strong></span></div><div className="phone-row"><span className="phone-icon">↗</span><span>Track spending<i /></span></div><div className="phone-row"><span className="phone-icon">+</span><span>Build a habit<i /></span></div></div></div>;
-  return <div className="project-art art-game" aria-hidden="true"><span className="mini-label">SEARCH. EVALUATE. DECIDE.</span><div className="game-grid">{['×', '○', '', '', '×', '○', '○', '', '×'].map((mark, i) => <span className={mark === '×' ? 'cross' : ''} key={i}>{mark}</span>)}</div><div className="art-bottom"><span>ONE MOVE. MANY POSSIBILITIES.</span><span>04</span></div></div>;
-}
-
 export default function Projects() {
-  const [filter, setFilter] = useState('All work');
-  const visible = projects.filter(project => filter === 'All work' || project.type === filter);
-  return <section id="projects" className="section shell" aria-labelledby="projects-title"><div className="section-heading"><div><p className="eyebrow">02 / SELECTED PROJECTS</p><h2 id="projects-title">Ideas made <span className="serif">tangible.</span></h2></div><p>A few things I’ve built with good people,<br className="desktop-break" /> plenty of questions, and a lot of iteration.</p></div>
-    <div className="project-toolbar"><div className="project-filters" role="group" aria-label="Filter projects">{filters.map(item => <button key={item} onClick={() => setFilter(item)} aria-pressed={filter === item} className={filter === item ? 'active' : ''}>{item}</button>)}</div><span className="project-count" aria-live="polite">{String(visible.length).padStart(2, '0')} PROJECT{visible.length === 1 ? '' : 'S'}</span></div>
-    <div className="project-grid">{visible.map(project => <article className="project-card" key={project.id}><ProjectArtwork id={project.id} /><div className="project-meta"><span>{project.type} development</span><span>{project.year}</span></div><div className="project-title-row"><h3>{project.title}</h3>{project.url && <a className="project-arrow" href={project.url} target="_blank" rel="noreferrer" aria-label={`${project.label}: ${project.title}`}><ArrowUpRight size={22} /></a>}</div><p className="project-description">{project.description}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><p className="project-detail">{project.detail}</p></article>)}</div><p className="artwork-note">Project illustrations are conceptual, not application screenshots.</p>
+  const [filter, setFilter] = useState(filters[0]);
+  const visible = projects.filter(project => filter === filters[0] || project.category === filter);
+
+  return <section id="projects" className="shell section">
+    <div className="section-head">
+      <h2>Selected projects</h2>
+      <span className="meta" aria-live="polite">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</span>
+    </div>
+    <div className="filters" role="group" aria-label="Filter projects">
+      {filters.map(item => <button key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
+    </div>
+    {visible.map(project => <article className="entry" key={project.name}>
+      <div>
+        <h3>{project.name}</h3>
+        <p className="meta">{project.year} · {project.category}</p>
+        {project.url && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
+          View source <ArrowUpRight size={16} />
+        </a>}
+      </div>
+      <div>
+        <p>{project.description}</p>
+        <p className="tools">{project.tools}</p>
+      </div>
+    </article>)}
   </section>;
 }
