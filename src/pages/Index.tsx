@@ -8,5 +8,5 @@ import Contact from '../components/sections/Contact';
 import Footer from '../components/sections/Footer';
 
 export default function Index() {
-  return <><a className="skip-link" href="#main">Skip to content</a><Navigation /><main id="main"><Hero /><Projects /><Experience /><About /><Skills /><Contact /></main><Footer /></>;
+  return <><a className="skip-link" href="#main">Skip to content</a><Navigation /><main id="main"><Hero /><Experience /><Projects /><About /><Skills /><Contact /></main><Footer /></>;
 }
