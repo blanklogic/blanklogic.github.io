@@ -4,11 +4,7 @@ import ThemeToggle from '../ThemeToggle';
 
 const sections = ['Experience', 'Projects', 'About', 'Skills', 'Contact'];
 
-export default function Navigation({ animated, onToggleRiver }: {
-  animated: boolean;
-  onToggleRiver: () => void;
-}) {
-  const Icon = animated ? Pause : Play;
+export default function Navigation() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -27,10 +23,6 @@ export default function Navigation({ animated, onToggleRiver }: {
       </a>
       <div className="nav-actions">
         <ThemeToggle />
-        <button className="river-toggle" type="button" onClick={onToggleRiver}>
-          <Icon aria-hidden="true" size={14} fill="currentColor" />
-          <span>{animated ? 'Pause river' : 'Animate river'}</span>
-        </button>
         <a className="inline resume-link" href="/Jaymeson_Koh_Resume.pdf" target="_blank" rel="noreferrer">
           Résumé <ArrowUpRight size={16} />
         </a>
